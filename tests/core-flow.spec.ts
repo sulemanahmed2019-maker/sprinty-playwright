@@ -28,25 +28,15 @@ test('core flow: signup → workspace → project → ticket → assign → stat
     await register.completeSignUp(user.name, user.password, workspace);
   });
 
-  await test.step('onboarding: theme, workspace, skip invites, create project', async () => {
+  await test.step('onboarding: skip invites, create the first project', async () => {
     await onboarding.expectStep(1);
-    await onboarding.selectTheme('Dark');
-    await onboarding.clickContinue();
-
-    await onboarding.expectStep(2);
-    await onboarding.nameWorkspace(workspace, 'Created by Playwright');
-    await onboarding.clickContinue();
-
-    await onboarding.expectStep(3);
     await onboarding.skip();
-
-    await onboarding.expectStep(4);
+    await onboarding.expectStep(2);
     await onboarding.createProject(project);
-    await onboarding.goToMyWork();
+    await board.expectLoaded(project);
   });
 
-  await test.step('open the project board and create a ticket', async () => {
-    await board.openFromSidebar(project);
+  await test.step('create a ticket', async () => {
     await board.createTicket(ticket);
     await board.expectTicketInColumn(ticket, 'Todo');
   });

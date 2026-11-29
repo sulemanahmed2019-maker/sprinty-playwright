@@ -4,6 +4,10 @@ import { expect, Page } from '@playwright/test';
 export class BoardPage {
   constructor(private page: Page) {}
 
+  async expectLoaded(projectName: string) {
+    await expect(this.page.getByRole('heading', { name: `${projectName} board` })).toBeVisible({ timeout: 60_000 });
+  }
+
   // From the sidebar: expand the project, then open its Tickets board.
   async openFromSidebar(projectName: string) {
     await this.page.getByRole('button', { name: projectName, exact: true }).click();

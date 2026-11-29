@@ -10,8 +10,12 @@ export class RegisterPage {
 
   // Screen 1: email, then "Start free"
   async startSignUp(email: string) {
-    await this.page.getByLabel('Work email').fill(email);
-    await this.page.getByRole('button', { name: 'Start free' }).click();
+    // On a cold dev server the form can render before React hydrates and wipe what was typed, so retry until it sticks.
+    await expect(async () => {
+      await this.page.getByLabel('Work email').fill(email);
+      await this.page.getByRole('button', { name: 'Start free' }).click();
+      await expect(this.page.getByRole('heading', { name: 'Set up your account' })).toBeVisible({ timeout: 5_000 });
+    }).toPass({ timeout: 60_000 });
   }
 
   // Screen 2: the rest of the account. Workspace name is optional, hence the "?"
