@@ -54,10 +54,15 @@ $env:BASE_URL="https://staging.example.com"; npx playwright test   # PowerShell
 
 ## CI (GitHub Actions)
 
-`.github/workflows/playwright.yml` runs on every push and pull request to `main`, and on demand:
+`.github/workflows/playwright.yml` runs on every push to `main`, and on demand from the Actions tab.
 
-1. Installs dependencies (`npm ci`) and Chromium.
-2. Runs the suite against `BASE_URL`, which is a repository variable pointing at a hosted Sprinty environment.
-3. Uploads the HTML report (with screenshots and traces of failures) as a build artifact.
+There's no shared staging environment yet, so the job runs on a **self-hosted GitHub Actions runner** on the tester's machine, where Sprinty runs locally. It:
+
+1. Checks that Sprinty answers at `BASE_URL` (default `http://localhost:3000`) and fails with a clear message if it doesn't.
+2. Installs dependencies (`npm ci`) and Chromium.
+3. Runs the suite.
+4. Uploads the HTML report (with screenshots and traces of failures) as a build artifact.
+
+There's deliberately no `pull_request` trigger, so code from outside PRs never runs on the self-hosted machine. Once a staging URL exists, moving to GitHub-hosted runners means `runs-on: ubuntu-latest` plus a `BASE_URL` repository variable.
 
 In CI, failed tests retry up to 2 times, and `test.only` fails the build (`forbidOnly`).

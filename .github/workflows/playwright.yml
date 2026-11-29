@@ -1,42 +1,37 @@
 name: Playwright tests
 
-# When the pipeline runs: on every push and pull request to main, and by hand from the Actions tab.
+# Runs on every push to main, and by hand from the Actions tab.
+# No pull_request trigger: this job runs on a self-hosted machine, and code from other people's PRs must never run there.
 on:
   push:
-    branches: [main]
-  pull_request:
     branches: [main]
   workflow_dispatch:
 
 jobs:
   e2e:
-    runs-on: ubuntu-latest
+    # A self-hosted runner: the job runs on the tester's own Windows machine, where Sprinty runs on localhost.
+    # With a hosted environment (e.g. staging) this becomes `ubuntu-latest` plus a BASE_URL variable.
+    runs-on: [self-hosted, Windows]
     timeout-minutes: 30
     env:
-      # The Sprinty environment to test. Set it in GitHub: Settings → Secrets and variables → Actions → Variables.
-      BASE_URL: ${{ vars.BASE_URL }}
+      BASE_URL: ${{ vars.BASE_URL || 'http://localhost:3000' }}
+    defaults:
+      run:
+        shell: powershell
     steps:
       - name: Check out the code
         uses: actions/checkout@v4
 
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
+      - name: Check that Sprinty is up
+        run: |
+          try { Invoke-WebRequest "$env:BASE_URL/login" -UseBasicParsing -TimeoutSec 120 | Out-Null; "Sprinty is up at $env:BASE_URL" }
+          catch { Write-Output "::error::Sprinty is not reachable at $env:BASE_URL. Start it first (start-sprinty.cmd)."; exit 1 }
 
       - name: Install dependencies
         run: npm ci
 
-      - name: Fail early if no environment is configured
-        run: |
-          if [ -z "$BASE_URL" ]; then
-            echo "::error::BASE_URL is not set. Add it under Settings → Secrets and variables → Actions → Variables."
-            exit 1
-          fi
-
       - name: Install the Chromium browser
-        run: npx playwright install --with-deps chromium
+        run: npx playwright install chromium
 
       - name: Run the tests
         run: npx playwright test --project=chromium
