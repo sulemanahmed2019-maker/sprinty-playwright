@@ -1,5 +1,7 @@
 # Sprinty Playwright tests
 
+[![Checks](https://github.com/sulemanahmed2019-maker/sprinty-playwright/actions/workflows/checks.yml/badge.svg)](https://github.com/sulemanahmed2019-maker/sprinty-playwright/actions/workflows/checks.yml)
+
 End-to-end tests for [Sprinty](http://localhost:3000), a project management app, written with **Playwright + TypeScript** using the **Page Object Model**.
 
 ## What is covered
@@ -22,7 +24,8 @@ pages/            Page objects: one class per page, holding locators and actions
   TicketPanel.ts       ticket side panel: assign, status, comment, close
 tests/            Test scenarios that combine page-object methods
 utils/testData.ts Unique test data (a new email per run)
-.github/workflows/playwright.yml   CI pipeline
+.github/workflows/checks.yml      CI on GitHub-hosted runners: type check + load every spec
+.github/workflows/e2e-local.yml   Full E2E run on a self-hosted runner, started by hand
 ```
 
 ## Design decisions
@@ -40,7 +43,8 @@ Start Sprinty first (http://localhost:3000), then:
 ```bash
 npm ci
 npx playwright install
-npx playwright test --project=chromium       # all tests, Chromium
+npm test                                     # all tests, Chromium
+npm run typecheck                            # TypeScript check, no browser needed
 npx playwright test tests/core-flow.spec.ts  # just the core flow
 npx playwright show-report                   # open the HTML report
 ```
@@ -54,15 +58,17 @@ $env:BASE_URL="https://staging.example.com"; npx playwright test   # PowerShell
 
 ## CI (GitHub Actions)
 
-`.github/workflows/playwright.yml` runs on every push to `main`, and on demand from the Actions tab.
+There are two workflows, because Sprinty has no shared staging environment that GitHub-hosted runners could reach.
 
-There's no shared staging environment yet, so the job runs on a **self-hosted GitHub Actions runner** on the tester's machine, where Sprinty runs locally. It:
+**`checks.yml`** runs on every push and pull request on `ubuntu-latest`. It installs dependencies, type-checks the project (`tsc --noEmit`), and has Playwright load every spec and list the tests. Broken imports, type errors and specs that fail to load are caught before anyone runs the suite.
+
+**`e2e-local.yml`** runs the full browser suite. It runs on a **self-hosted runner** on the tester's machine, where Sprinty runs locally, and is started by hand from the Actions tab. It:
 
 1. Checks that Sprinty answers at `BASE_URL` (default `http://localhost:3000`) and fails with a clear message if it doesn't.
 2. Installs dependencies (`npm ci`) and Chromium.
 3. Runs the suite.
 4. Uploads the HTML report (with screenshots and traces of failures) as a build artifact.
 
-There's deliberately no `pull_request` trigger, so code from outside PRs never runs on the self-hosted machine. Once a staging URL exists, moving to GitHub-hosted runners means `runs-on: ubuntu-latest` plus a `BASE_URL` repository variable.
+It has no `push` or `pull_request` trigger, so it never sits waiting for a machine that's switched off, and code from outside PRs never runs on the self-hosted machine. Once a staging URL exists, it becomes `runs-on: ubuntu-latest` plus a `BASE_URL` repository variable, and can run on every push.
 
 In CI, failed tests retry up to 2 times, and `test.only` fails the build (`forbidOnly`).

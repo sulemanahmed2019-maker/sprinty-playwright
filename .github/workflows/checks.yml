@@ -1,0 +1,33 @@
+name: Checks
+
+# Runs on GitHub-hosted runners for every push and pull request.
+# Sprinty isn't hosted anywhere CI can reach, so this job doesn't run the browser tests.
+# It catches the mistakes that would break them: type errors, broken imports, and specs Playwright can't load.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Type check
+        run: npm run typecheck
+
+      - name: Load every spec and list the tests
+        run: npm run test:list

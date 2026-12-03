@@ -1,10 +1,8 @@
-name: Playwright tests
+name: E2E (local Sprinty)
 
-# Runs on every push to main, and by hand from the Actions tab.
+# Runs by hand from the Actions tab, on a self-hosted runner where Sprinty is running.
 # No pull_request trigger: this job runs on a self-hosted machine, and code from other people's PRs must never run there.
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 jobs:

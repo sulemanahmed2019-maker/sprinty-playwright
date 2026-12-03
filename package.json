@@ -1,15 +1,20 @@
 {
   "name": "sprinty-playwright",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-  "scripts": {},
+  "description": "Playwright + TypeScript E2E tests for Sprinty",
+  "scripts": {
+    "test": "playwright test --project=chromium",
+    "typecheck": "tsc --noEmit",
+    "test:list": "playwright test --list --project=chromium",
+    "report": "playwright show-report"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "devDependencies": {
     "@playwright/test": "^1.65.1",
-    "@types/node": "^26.6.11"
+    "@types/node": "^26.6.11",
+    "typescript": "^5.9.3"
   }
 }
