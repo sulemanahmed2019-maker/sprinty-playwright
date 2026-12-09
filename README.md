@@ -29,6 +29,7 @@ End-to-end tests for [Sprinty](http://localhost:3000), a project management app,
 | `tests/workspace/search-notifications.spec.ts` | Ctrl+K search (by title and key, no match, other workspaces, the search page, short and wildcard queries) and notifications (assignments, mentions, read, mark all read, filters, archive, someone else's, email settings). |
 | `tests/settings/settings.spec.ts` | Workspace settings, ownership transfer, deleting workspaces and projects, board columns, password change, profile, preferences and deleting your account, with who may do each. |
 | `tests/sharing/sharing.spec.ts` | Public board links (view only, turned off, replaced, password, expiry, hidden tickets, who may share) and Client Rooms (Toolkit switch, creating rooms, client invite links that work once, removed clients, who may see rooms). |
+| `tests/time/time-invoices.spec.ts` | Logging time (ticket panel, duration formats, timer, editing, who may change entries, projects with tracking off), weekly timesheets (cells, submit, recall, approve, send back, who may review) and invoices (Toolkit switch, totals and tax, send checks, paid, drafts, numbering, access). |
 
 Tests named "Known bug" use `test.fail`: they describe the right behaviour, are expected to fail until the bug is fixed, and keep the run green meanwhile.
 
