@@ -32,9 +32,13 @@ pages/            Page objects: one class per page, holding locators and actions
   RegisterPage.ts      /register (email screen + account screen)
   OnboardingPage.ts    /onboarding steps 1–5
   BoardPage.ts         project board + "New ticket" dialog
-  TicketPanel.ts       ticket side panel: assign, status, comment, close
+  TicketPanel.ts       ticket side panel: assign, status, priority, comment, delete
+  SidebarNav.ts        sidebar: new project dialog, workspace switcher, sign out
+  MembersPage.ts       Settings > People: invite, roles
 tests/            Test scenarios that combine page-object methods
 utils/testData.ts Unique test data (a new email per run)
+utils/api.ts      Sets up users, members, projects and tickets through the API; signs in without the UI
+utils/fixtures.ts Fixtures: a fresh owner, project and opened board for each test
 .github/workflows/checks.yml      CI on GitHub-hosted runners: type check + load every spec
 .github/workflows/e2e-local.yml   Full E2E run on a self-hosted runner, started by hand
 ```
