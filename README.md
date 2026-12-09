@@ -30,8 +30,9 @@ End-to-end tests for [Sprinty](http://localhost:3000), a project management app,
 | `tests/settings/settings.spec.ts` | Workspace settings, ownership transfer, deleting workspaces and projects, board columns, password change, profile, preferences and deleting your account, with who may do each. |
 | `tests/sharing/sharing.spec.ts` | Public board links (view only, turned off, replaced, password, expiry, hidden tickets, who may share) and Client Rooms (Toolkit switch, creating rooms, client invite links that work once, removed clients, who may see rooms). |
 | `tests/time/time-invoices.spec.ts` | Logging time (ticket panel, duration formats, timer, editing, who may change entries, projects with tracking off), weekly timesheets (cells, submit, recall, approve, send back, who may review) and invoices (Toolkit switch, totals and tax, send checks, paid, drafts, numbering, access). |
+| `tests/docs/docs-threads.spec.ts` | Project Docs (adding, renaming, pinning, deleting, limits, who may read or add) and Threads (list, open, reply, resolve, order, editing and deleting messages, deleting threads, pins and reactions, client accounts, people not on the project). |
 
-Tests named "Known bug" use `test.fail`: they describe the right behaviour, are expected to fail until the bug is fixed, and keep the run green meanwhile.
+Tests named "Known bug" use `test.fail`: they describe the right behaviour, are expected to fail until the bug is fixed, and keep the run green meanwhile. Tests that cannot run until a known bug is fixed are skipped and say why.
 
 The core flow is split into `test.step`s, so the HTML report shows exactly which stage failed.
 
