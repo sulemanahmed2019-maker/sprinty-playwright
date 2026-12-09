@@ -13,6 +13,8 @@ import { defineConfig, devices } from '@playwright/test';
  */
 export default defineConfig({
   testDir: './tests',
+  /* Each test makes its own users and project through the API, and the local dev server is slow: allow 3 minutes. */
+  timeout: 180_000,
   expect: {
     timeout: 10000
   },

@@ -28,10 +28,10 @@ test('core flow: signup → workspace → project → ticket → assign → stat
     await register.completeSignUp(user.name, user.password, workspace);
   });
 
-  await test.step('onboarding: skip invites, create the first project', async () => {
-    await onboarding.expectStep(1);
+  await test.step('onboarding: skip invites, name the first project', async () => {
+    await onboarding.expectStep(3);
     await onboarding.skip();
-    await onboarding.expectStep(2);
+    await onboarding.expectStep(4);
     await onboarding.createProject(project);
     await board.expectLoaded(project);
   });

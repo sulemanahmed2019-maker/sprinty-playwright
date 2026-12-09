@@ -10,6 +10,17 @@ End-to-end tests for [Sprinty](http://localhost:3000), a project management app,
 |---|---|
 | `tests/core-flow.spec.ts` | A new user signs up → creates a workspace → goes through onboarding → creates a project → creates a ticket → assigns it → moves it to In Progress → comments → closes it (Done). |
 | `tests/login.spec.ts` | An existing user can log in and lands on the dashboard. |
+| `tests/auth/login-negative.spec.ts` | Wrong password, unknown email, bad or empty email, empty password, Change link, case and spaces in the email, password case, show/hide password. |
+| `tests/auth/signup.spec.ts` | Bad, empty and already-used emails, the error clearing, short password, 8-character boundary, required name, strength hint, default workspace name. |
+| `tests/auth/session.spec.ts` | Sign-out ends the session, the old token stops working, protected pages need a session, fake tokens are refused, redirect back after login. |
+| `tests/workspace/onboarding.spec.ts` | Inviting teammates (one, several, invalid, empty, duplicates, own email, remove, Admin role), Skip and Back, naming the first project. |
+| `tests/workspace/projects.spec.ts` | Creating a project, key suggestion and cleanup, Create disabled without a name, taken keys, the first ticket is KEY-1. |
+| `tests/workspace/members.spec.ts` | Inviting new and existing people, refusing members and bad emails, changing roles, an invited member seeing the shared project. |
+| `tests/tickets/create-ticket.spec.ts` | Ticket keys, empty titles, Cancel and Escape, Add another, special characters and HTML, the 500-character title limit. |
+| `tests/tickets/workflow.spec.ts` | Every status change (forward, back, reopen, Blocked, Backlog) and assigning, reassigning and searching people. |
+| `tests/tickets/comments.spec.ts` | Adding, ordering, filtering, empty and long comments, HTML not run, editing and deleting your own comment. |
+| `tests/tickets/edit-delete-ticket.spec.ts` | Rename, empty title, priority, deep links, cancelling and confirming a delete. |
+| `tests/roles/permissions.spec.ts` | What a developer and a client (viewer) can and can't do, in the UI and the API, and what an outsider or a signed-out visitor gets. |
 
 The core flow is split into `test.step`s, so the HTML report shows exactly which stage failed.
 
@@ -34,7 +45,8 @@ utils/testData.ts Unique test data (a new email per run)
 - **User-facing locators.** `getByRole` and `getByLabel` instead of CSS classes, so tests survive restyling and also check accessibility.
 - **Unique data per run.** Signup uses `qa+<timestamp>@example.com`, so tests never collide with earlier runs.
 - **Configurable environment.** `baseURL` comes from the `BASE_URL` env variable (default `http://localhost:3000`), so the same tests run locally and in CI against a hosted environment.
-- **Timeouts tuned to the environment.** The local dev server is slow on first page loads, so the `expect` timeout is 10s and navigation is 60s. Tests run one at a time (`workers: 1`) because the local API serves one request at a time.
+- **Setup through the API.** Each test creates its own owner, project and tickets through the API, so it only clicks through the part it is testing and never depends on another test.
+- **Timeouts tuned to the environment.** The local dev server is slow on first page loads, so the `expect` timeout is 10s, navigation is 60s and a test may take 3 minutes. Tests run one at a time (`workers: 1`) because the local API serves one request at a time.
 
 ## Run locally
 
