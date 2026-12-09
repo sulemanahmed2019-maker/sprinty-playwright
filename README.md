@@ -28,6 +28,7 @@ End-to-end tests for [Sprinty](http://localhost:3000), a project management app,
 | `tests/planning/planning.spec.ts` | Ticket fields used for planning: labels, estimates, epics, due dates, subtasks, relations, attachments, bulk edit, trash and restore, and the limits on each. |
 | `tests/workspace/search-notifications.spec.ts` | Ctrl+K search (by title and key, no match, other workspaces, the search page, short and wildcard queries) and notifications (assignments, mentions, read, mark all read, filters, archive, someone else's, email settings). |
 | `tests/settings/settings.spec.ts` | Workspace settings, ownership transfer, deleting workspaces and projects, board columns, password change, profile, preferences and deleting your account, with who may do each. |
+| `tests/sharing/sharing.spec.ts` | Public board links (view only, turned off, replaced, password, expiry, hidden tickets, who may share) and Client Rooms (Toolkit switch, creating rooms, client invite links that work once, removed clients, who may see rooms). |
 
 Tests named "Known bug" use `test.fail`: they describe the right behaviour, are expected to fail until the bug is fixed, and keep the run green meanwhile.
 
@@ -49,6 +50,7 @@ pages/            Page objects: one class per page, holding locators and actions
   InvitePage.ts        accepting an emailed invitation or a shared invite link
   TicketDetails.ts     ticket panel fields: labels, estimate, epic, due date, subtasks, relations, attachments
   HeaderTools.ts       the top bar: Ctrl+K search palette and the notifications bell
+  SharingPages.ts      a public board link and a client's Client Room, as visitors see them
 tests/            Test scenarios that combine page-object methods
 utils/testData.ts Unique test data (a new email per run)
 utils/api.ts      Sets up users, members, projects and tickets through the API; signs in without the UI

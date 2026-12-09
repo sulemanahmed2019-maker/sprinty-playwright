@@ -25,7 +25,14 @@ export class SprintyApi {
   // Sprinty throttles sign-up and login (10 a minute). On a 429, wait for the window and try again.
   private async send(method: 'get' | 'post' | 'put' | 'patch' | 'delete', path: string, data?: object, token?: string) {
     for (let attempt = 0; attempt < 4; attempt++) {
-      const res = await this.request[method](API_URL + path, { headers: this.headers(token), data });
+      let res;
+      try {
+        res = await this.request[method](API_URL + path, { headers: this.headers(token), data });
+      } catch (e) {
+        // The local PHP server sometimes drops a connection (ECONNRESET) under load: try again once or twice.
+        if (attempt < 2 && /ECONNRESET|ECONNREFUSED|socket hang up/.test(String(e))) { await new Promise((r) => setTimeout(r, 2_000)); continue; }
+        throw e;
+      }
       // 429: throttled, wait for the window. 5xx: the local SQLite database was busy, try again shortly.
       if (res.status() === 429) await new Promise((r) => setTimeout(r, 20_000));
       else if (res.status() >= 500 && attempt < 2) await new Promise((r) => setTimeout(r, 2_000));
@@ -36,8 +43,9 @@ export class SprintyApi {
 
   async call(method: 'get' | 'post' | 'put' | 'patch' | 'delete', path: string, data?: object, token?: string) {
     const res = await this.send(method, path, data, token);
-    expect(res.ok(), `${method.toUpperCase()} ${path} → ${res.status()} ${await res.text()}`).toBeTruthy();
-    return res.json();
+    const text = await res.text();
+    expect(res.ok(), `${method.toUpperCase()} ${path} → ${res.status()} ${text}`).toBeTruthy();
+    return text ? JSON.parse(text) : {}; // 204 No Content has no body
   }
 
   // Raw response, for negative API checks (expect a 401/403/422).
