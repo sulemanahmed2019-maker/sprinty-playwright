@@ -23,7 +23,7 @@ export class SprintyApi {
   }
 
   // Sprinty throttles sign-up and login (10 a minute). On a 429, wait for the window and try again.
-  private async send(method: 'get' | 'post' | 'put' | 'delete', path: string, data?: object, token?: string) {
+  private async send(method: 'get' | 'post' | 'put' | 'patch' | 'delete', path: string, data?: object, token?: string) {
     for (let attempt = 0; attempt < 4; attempt++) {
       const res = await this.request[method](API_URL + path, { headers: this.headers(token), data });
       // 429: throttled, wait for the window. 5xx: the local SQLite database was busy, try again shortly.
@@ -34,14 +34,14 @@ export class SprintyApi {
     throw new Error(`${method.toUpperCase()} ${path} is still throttled (429)`);
   }
 
-  async call(method: 'get' | 'post' | 'put' | 'delete', path: string, data?: object, token?: string) {
+  async call(method: 'get' | 'post' | 'put' | 'patch' | 'delete', path: string, data?: object, token?: string) {
     const res = await this.send(method, path, data, token);
     expect(res.ok(), `${method.toUpperCase()} ${path} → ${res.status()} ${await res.text()}`).toBeTruthy();
     return res.json();
   }
 
   // Raw response, for negative API checks (expect a 401/403/422).
-  raw(method: 'get' | 'post' | 'put' | 'delete', path: string, data?: object, token?: string) {
+  raw(method: 'get' | 'post' | 'put' | 'patch' | 'delete', path: string, data?: object, token?: string) {
     return this.send(method, path, data, token);
   }
 
