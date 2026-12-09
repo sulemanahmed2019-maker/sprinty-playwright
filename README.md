@@ -21,6 +21,10 @@ End-to-end tests for [Sprinty](http://localhost:3000), a project management app,
 | `tests/tickets/comments.spec.ts` | Adding, ordering, filtering, empty and long comments, HTML not run, editing and deleting your own comment. |
 | `tests/tickets/edit-delete-ticket.spec.ts` | Rename, empty title, priority, deep links, cancelling and confirming a delete. |
 | `tests/roles/permissions.spec.ts` | What a developer and a client (viewer) can and can't do, in the UI and the API, and what an outsider or a signed-out visitor gets. |
+| `tests/sprints/sprints.spec.ts` | Creating, starting, completing (all three carry-over choices), renaming and deleting sprints, moving tickets between sprints and the backlog, API limits, developer access. |
+| `tests/auth/password-reset.spec.ts` | Reset links from the real email, unknown and differently-cased emails, short passwords, one-time, tampered and replaced links. |
+| `tests/auth/email-confirmation.spec.ts` | Confirming the sign-up email signed in and out, already-confirmed, tampered, incomplete and expired links. |
+| `tests/workspace/invitations.spec.ts` | Accepting email invitations (wrong account, used, cancelled, made-up) and shared invite links (join, turned off, replaced, who may make them). |
 
 The core flow is split into `test.step`s, so the HTML report shows exactly which stage failed.
 
@@ -35,10 +39,14 @@ pages/            Page objects: one class per page, holding locators and actions
   TicketPanel.ts       ticket side panel: assign, status, priority, comment, delete
   SidebarNav.ts        sidebar: new project dialog, workspace switcher, sign out
   MembersPage.ts       Settings > People: invite, roles
+  PlanPage.ts          Plan page: sprints, backlog, start/complete/rename/delete dialogs
+  RecoveryPages.ts     forgot password, reset password, confirm email
+  InvitePage.ts        accepting an emailed invitation or a shared invite link
 tests/            Test scenarios that combine page-object methods
 utils/testData.ts Unique test data (a new email per run)
 utils/api.ts      Sets up users, members, projects and tickets through the API; signs in without the UI
 utils/fixtures.ts Fixtures: a fresh owner, project and opened board for each test
+utils/mail.ts     Reads the emails the local app writes to its log (MAIL_MAILER=log), to open real reset, confirm and invite links
 .github/workflows/checks.yml      CI on GitHub-hosted runners: type check + load every spec
 .github/workflows/e2e-local.yml   Full E2E run on a self-hosted runner, started by hand
 ```
