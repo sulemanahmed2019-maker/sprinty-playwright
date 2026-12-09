@@ -25,6 +25,11 @@ End-to-end tests for [Sprinty](http://localhost:3000), a project management app,
 | `tests/auth/password-reset.spec.ts` | Reset links from the real email, unknown and differently-cased emails, short passwords, one-time, tampered and replaced links. |
 | `tests/auth/email-confirmation.spec.ts` | Confirming the sign-up email signed in and out, already-confirmed, tampered, incomplete and expired links. |
 | `tests/workspace/invitations.spec.ts` | Accepting email invitations (wrong account, used, cancelled, made-up) and shared invite links (join, turned off, replaced, who may make them). |
+| `tests/planning/planning.spec.ts` | Ticket fields used for planning: labels, estimates, epics, due dates, subtasks, relations, attachments, bulk edit, trash and restore, and the limits on each. |
+| `tests/workspace/search-notifications.spec.ts` | Ctrl+K search (by title and key, no match, other workspaces, the search page, short and wildcard queries) and notifications (assignments, mentions, read, mark all read, filters, archive, someone else's, email settings). |
+| `tests/settings/settings.spec.ts` | Workspace settings, ownership transfer, deleting workspaces and projects, board columns, password change, profile, preferences and deleting your account, with who may do each. |
+
+Tests named "Known bug" use `test.fail`: they describe the right behaviour, are expected to fail until the bug is fixed, and keep the run green meanwhile.
 
 The core flow is split into `test.step`s, so the HTML report shows exactly which stage failed.
 
@@ -42,6 +47,8 @@ pages/            Page objects: one class per page, holding locators and actions
   PlanPage.ts          Plan page: sprints, backlog, start/complete/rename/delete dialogs
   RecoveryPages.ts     forgot password, reset password, confirm email
   InvitePage.ts        accepting an emailed invitation or a shared invite link
+  TicketDetails.ts     ticket panel fields: labels, estimate, epic, due date, subtasks, relations, attachments
+  HeaderTools.ts       the top bar: Ctrl+K search palette and the notifications bell
 tests/            Test scenarios that combine page-object methods
 utils/testData.ts Unique test data (a new email per run)
 utils/api.ts      Sets up users, members, projects and tickets through the API; signs in without the UI
