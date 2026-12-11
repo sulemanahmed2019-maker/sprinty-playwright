@@ -136,9 +136,7 @@ test.describe('Project settings', () => {
 });
 
 test.describe('Board columns: who may change them', () => {
-  // Known bug: the column API only checks project access, not role, so a client gets 201/200/200.
   test('ST-24 a client cannot add, rename or delete board columns', async ({ api, owner, project }) => {
-    test.fail(true, 'Known bug: clients can change board columns');
     const columns = `${proj(owner, project)}/columns`;
     const { column } = await api.call('post', columns, { name: 'Parking', category: 'unstarted' }, owner.token);
     const client = await api.addMember(owner, 'Cleo Client', 'client', [project.id]);

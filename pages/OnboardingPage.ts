@@ -15,7 +15,7 @@ export class OnboardingPage {
   }
 
   async addTeammate(email: string, role?: 'Developer' | 'Admin' | 'Guest (free)') {
-    if (role) await this.page.getByRole('radiogroup', { name: 'Invite as' }).getByRole('radio', { name: role }).click();
+    if (role) await this.page.getByRole('radiogroup', { name: 'Email invites join as' }).getByRole('radio', { name: role }).click();
     await this.emailField().fill(email);
     await this.page.getByRole('button', { name: 'Add', exact: true }).click();
   }

@@ -38,11 +38,13 @@ test.describe('Email invitations', () => {
   });
 
   test('IN-03 signed in with a different email, the invite is refused', async ({ page, api, owner }) => {
-    const token = await api.invite(owner, uniqueEmail('someone'), 'developer');
+    const email = uniqueEmail('someone');
+    const token = await api.invite(owner, email, 'developer');
     const mallory = await api.register('Mallory Other');
     await signIn(page, api, mallory);
     await new InvitePage(page).openInvitation(token);
-    await new InvitePage(page).expectUnavailable('Invitation unavailable', 'This invitation was sent to a different email address.');
+    await new InvitePage(page).expectUnavailable('Invitation unavailable', `This invitation was sent to ${email}, but you're signed in as ${mallory.user.email}.`);
+    await expect(page.getByRole('button', { name: `Sign in as ${email}` })).toBeVisible();
     expect(await workspacesOf(api, mallory)).not.toContain(owner.workspace.id);
   });
 
