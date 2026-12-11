@@ -157,7 +157,6 @@ test.describe('Threads', () => {
 
   // Known bug: threads only check workspace membership, so people not on a project can read and post in its threads.
   test('TH-09 people not on the project cannot read or post in its threads', async ({ api, owner, project }) => {
-    test.fail(true, 'Known bug: no project check on threads');
     const t = await start(api, owner, project);
     const dev = await outsider(api, owner, project);
     const got = {
